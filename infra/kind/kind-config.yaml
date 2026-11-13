@@ -16,9 +16,6 @@ nodes:
       - containerPort: 80       # Ingress HTTP (Labs 5+)
         hostPort: 80
         protocol: TCP
-      - containerPort: 443      # Ingress HTTPS
-        hostPort: 443
-        protocol: TCP
       - containerPort: 30080    # NodePort Kourier / KServe (Lab 5)
         hostPort: 30080
         protocol: TCP
