@@ -83,10 +83,10 @@ def test_sensible_hors_features(tmp_path):
     import yaml
 
     data = yaml.safe_load((ROOT / "dataset.yaml").read_text(encoding="utf-8"))
-    data["features"]["categorical"].remove("personal_status")
+    data["features"]["categorical"].remove("MaritalStatus")
     path = tmp_path / "dataset.yaml"
     path.write_text(yaml.safe_dump(data), encoding="utf-8")
     cfg = load_config(path)
-    assert "personal_status" not in cfg.features
-    assert cfg.extra_sensitive == ["personal_status"]
-    assert "personal_status" in cfg.columns
+    assert "MaritalStatus" not in cfg.features
+    assert cfg.extra_sensitive == ["MaritalStatus"]
+    assert "MaritalStatus" in cfg.columns
