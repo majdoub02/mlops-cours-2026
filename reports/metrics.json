@@ -1,0 +1,17 @@
+{
+  "roc_auc": 0.8124,
+  "average_precision": 0.5882,
+  "f1": 0.3729,
+  "precision": 0.9167,
+  "recall": 0.234,
+  "accuracy": 0.8741,
+  "business_cost": 37.0,
+  "decision_threshold": 0.8384,
+  "confusion": {
+    "tn": 246,
+    "fp": 1,
+    "fn": 36,
+    "tp": 11
+  },
+  "n_test": 294
+}

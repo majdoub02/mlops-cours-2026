@@ -55,3 +55,151 @@ stages:
       hash: md5
       md5: 918379ed9cf364a1f504b5bc819d649a
       size: 216178
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/dataset.csv
+      hash: md5
+      md5: 918379ed9cf364a1f504b5bc819d649a
+      size: 216178
+    - path: src/dataset_config.py
+      hash: md5
+      md5: 3dfbc7152adfcc892ce94654d08a25e0
+      size: 8225
+    - path: src/prepare.py
+      hash: md5
+      md5: cd431bb3b8e3869c62c25e22f3547fc7
+      size: 2338
+    params:
+      params.yaml:
+        prepare:
+          id_column: EmployeeNumber
+          event_timestamp: '2026-01-01T00:00:00+00:00'
+      dataset.yaml:
+        features:
+          numeric:
+          - Age
+          - DailyRate
+          - DistanceFromHome
+          - Education
+          - EnvironmentSatisfaction
+          - HourlyRate
+          - JobInvolvement
+          - JobLevel
+          - JobSatisfaction
+          - MonthlyIncome
+          - MonthlyRate
+          - NumCompaniesWorked
+          - PercentSalaryHike
+          - PerformanceRating
+          - RelationshipSatisfaction
+          - StockOptionLevel
+          - TotalWorkingYears
+          - TrainingTimesLastYear
+          - WorkLifeBalance
+          - YearsAtCompany
+          - YearsInCurrentRole
+          - YearsSinceLastPromotion
+          - YearsWithCurrManager
+          categorical:
+          - BusinessTravel
+          - Department
+          - EducationField
+          - Gender
+          - JobRole
+          - MaritalStatus
+          - OverTime
+        split:
+          test_size: 0.2
+          random_state: 42
+        target:
+          column: Attrition
+          positive_class: Yes
+    outs:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 8ccf667402f1d314602076e0a89fbdc9
+      size: 68657
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10b142e750a59d3660dc3c32194348af
+      size: 43642
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c68f299d27bc213a7c37d50b32540c43
+      size: 173014
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10b142e750a59d3660dc3c32194348af
+      size: 43642
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c68f299d27bc213a7c37d50b32540c43
+      size: 173014
+    - path: src/dataset_config.py
+      hash: md5
+      md5: 3dfbc7152adfcc892ce94654d08a25e0
+      size: 8225
+    - path: src/train.py
+      hash: md5
+      md5: a96908321cd7f9876690d9700f3e3e26
+      size: 8639
+    params:
+      params.yaml:
+        train:
+          model: logistic_regression
+          C: 0.1
+          class_weight: balanced
+          n_estimators: 200
+          max_depth: 8
+          learning_rate: 0.1
+          random_state: 42
+      dataset.yaml:
+        metrics:
+          primary: average_precision
+          promotion_threshold: 0.4
+          cost_matrix:
+            false_negative: 1
+            false_positive: 1
+    outs:
+    - path: models/model
+      hash: md5
+      md5: 75eb5b9e02a345b5e9920309141bd66f.dir
+      size: 275524
+      nfiles: 5
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 10b142e750a59d3660dc3c32194348af
+      size: 43642
+    - path: models/model
+      hash: md5
+      md5: 75eb5b9e02a345b5e9920309141bd66f.dir
+      size: 275524
+      nfiles: 5
+    - path: src/evaluate.py
+      hash: md5
+      md5: 8d64d35ed80879acb0732fa54c2d51f7
+      size: 1563
+    - path: src/train.py
+      hash: md5
+      md5: a96908321cd7f9876690d9700f3e3e26
+      size: 8639
+    params:
+      dataset.yaml:
+        metrics:
+          primary: average_precision
+          promotion_threshold: 0.4
+          cost_matrix:
+            false_negative: 1
+            false_positive: 1
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: ba51ac9a5ae18a1765e250ff1525a740
+      size: 286
