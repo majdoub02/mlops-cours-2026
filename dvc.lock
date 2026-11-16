@@ -1,0 +1,57 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python -m src.download
+    deps:
+    - path: src/dataset_config.py
+      hash: md5
+      md5: 3dfbc7152adfcc892ce94654d08a25e0
+      size: 8225
+    - path: src/download.py
+      hash: md5
+      md5: de46fa73703466ddcdb6906e837e8f9e
+      size: 1628
+    params:
+      dataset.yaml:
+        features:
+          numeric:
+          - Age
+          - DailyRate
+          - DistanceFromHome
+          - Education
+          - EnvironmentSatisfaction
+          - HourlyRate
+          - JobInvolvement
+          - JobLevel
+          - JobSatisfaction
+          - MonthlyIncome
+          - MonthlyRate
+          - NumCompaniesWorked
+          - PercentSalaryHike
+          - PerformanceRating
+          - RelationshipSatisfaction
+          - StockOptionLevel
+          - TotalWorkingYears
+          - TrainingTimesLastYear
+          - WorkLifeBalance
+          - YearsAtCompany
+          - YearsInCurrentRole
+          - YearsSinceLastPromotion
+          - YearsWithCurrManager
+          categorical:
+          - BusinessTravel
+          - Department
+          - EducationField
+          - Gender
+          - JobRole
+          - MaritalStatus
+          - OverTime
+        raw_path: data/raw/dataset.csv
+        target:
+          column: Attrition
+          positive_class: Yes
+    outs:
+    - path: data/raw/dataset.csv
+      hash: md5
+      md5: 918379ed9cf364a1f504b5bc819d649a
+      size: 216178
