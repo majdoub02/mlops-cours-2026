@@ -1,0 +1,1280 @@
+{
+  "expectations": [
+    {
+      "id": "f4eeb89e-a9af-48fb-aba3-d77d2a99420b",
+      "kwargs": {
+        "column_set": [
+          "Age",
+          "DailyRate",
+          "DistanceFromHome",
+          "Education",
+          "EnvironmentSatisfaction",
+          "HourlyRate",
+          "JobInvolvement",
+          "JobLevel",
+          "JobSatisfaction",
+          "MonthlyIncome",
+          "MonthlyRate",
+          "NumCompaniesWorked",
+          "PercentSalaryHike",
+          "PerformanceRating",
+          "RelationshipSatisfaction",
+          "StockOptionLevel",
+          "TotalWorkingYears",
+          "TrainingTimesLastYear",
+          "WorkLifeBalance",
+          "YearsAtCompany",
+          "YearsInCurrentRole",
+          "YearsSinceLastPromotion",
+          "YearsWithCurrManager",
+          "BusinessTravel",
+          "Department",
+          "EducationField",
+          "Gender",
+          "JobRole",
+          "MaritalStatus",
+          "OverTime",
+          "Attrition"
+        ],
+        "exact_match": false
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "2e6f3692-934d-4596-a1df-8a82b2a34e5a",
+      "kwargs": {
+        "min_value": 117
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "46f55239-3132-4b74-ae84-adf258e41aeb",
+      "kwargs": {
+        "column": "Age"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c3aa89a8-fbdb-4754-bb04-00426fee62d0",
+      "kwargs": {
+        "column": "Age",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "dc74fd6b-aa23-4985-89b8-fcf33efbdfb4",
+      "kwargs": {
+        "column": "DailyRate"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d03cff3a-a0e7-4cf2-9c1e-22971fd88639",
+      "kwargs": {
+        "column": "DailyRate",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "dc9e76e3-c667-4aa4-b4ef-975b8e4ef540",
+      "kwargs": {
+        "column": "DistanceFromHome"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "4e67efa5-41f7-428c-8009-21ac74184b88",
+      "kwargs": {
+        "column": "DistanceFromHome",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "c32501de-6377-4d7a-a518-82605bdb9d88",
+      "kwargs": {
+        "column": "Education"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c4eb4756-52e6-4571-bfea-96a99e18c7de",
+      "kwargs": {
+        "column": "Education",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "6f840bc5-af06-4838-a6e3-031bd7e2d57d",
+      "kwargs": {
+        "column": "EnvironmentSatisfaction"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8ec22f0b-dfc4-4526-8c79-1171a52784c8",
+      "kwargs": {
+        "column": "EnvironmentSatisfaction",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "ee3fff47-b222-44b0-8027-a633fd096b6c",
+      "kwargs": {
+        "column": "HourlyRate"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "38e96455-1625-4144-abd4-74d2132c079c",
+      "kwargs": {
+        "column": "HourlyRate",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "150ab7db-6ee8-4616-88d4-5a289cd8edc5",
+      "kwargs": {
+        "column": "JobInvolvement"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "027dbbcb-c4b8-4bfb-b957-66ad91ed6a84",
+      "kwargs": {
+        "column": "JobInvolvement",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "45c83084-2eb7-4b9f-bebc-4d2d69fa1831",
+      "kwargs": {
+        "column": "JobLevel"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "699f1117-1240-4625-b19e-b69767dbbbac",
+      "kwargs": {
+        "column": "JobLevel",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "98e9c1cc-e724-40c1-be29-c1ca72c04e71",
+      "kwargs": {
+        "column": "JobSatisfaction"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a214a06a-e7b7-4f55-a80f-222976aad171",
+      "kwargs": {
+        "column": "JobSatisfaction",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "ac85d9e6-dbd6-496a-ba35-8ce971caca22",
+      "kwargs": {
+        "column": "MonthlyIncome"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "12cd9892-cc32-4d8b-8da5-bdf4b8eabf44",
+      "kwargs": {
+        "column": "MonthlyIncome",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "144d8446-6812-4a64-a776-08543cb2d6da",
+      "kwargs": {
+        "column": "MonthlyRate"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a2834f0c-8e9f-49b3-bb6e-960533a87bdf",
+      "kwargs": {
+        "column": "MonthlyRate",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "966863d4-aba9-4907-ba29-333d2e0164b6",
+      "kwargs": {
+        "column": "NumCompaniesWorked"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "0b1442a6-5e20-4f7b-84fc-3cd47542ba3e",
+      "kwargs": {
+        "column": "NumCompaniesWorked",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "457b84a1-9fe6-4e57-a249-f9e8b64a3b53",
+      "kwargs": {
+        "column": "PercentSalaryHike"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2f2f0343-4ca2-4dc0-912e-46873ba3c7eb",
+      "kwargs": {
+        "column": "PercentSalaryHike",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "357a346c-c304-4289-9f35-74bf9bbce22e",
+      "kwargs": {
+        "column": "PerformanceRating"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d7439bfd-7e1f-4ea6-ae98-a2e7adced468",
+      "kwargs": {
+        "column": "PerformanceRating",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "224b5ce1-f6a7-418a-92af-007720d0e89d",
+      "kwargs": {
+        "column": "RelationshipSatisfaction"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8b1eba41-94ea-4393-8187-8f6a9d260467",
+      "kwargs": {
+        "column": "RelationshipSatisfaction",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "3ae6f647-f283-45dc-99ab-000e99663811",
+      "kwargs": {
+        "column": "StockOptionLevel"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "4f387514-189f-46d0-8636-e0005dead20b",
+      "kwargs": {
+        "column": "StockOptionLevel",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "7e29c78e-ffe3-4882-8e9b-dd84d0f3b8d9",
+      "kwargs": {
+        "column": "TotalWorkingYears"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "22def9ce-0bcf-4cee-8414-531a204ca722",
+      "kwargs": {
+        "column": "TotalWorkingYears",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "da5ecb37-c3fe-420d-988d-0dbe61ed562e",
+      "kwargs": {
+        "column": "TrainingTimesLastYear"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b451de8b-e575-4bb0-a614-12f46e51fc1a",
+      "kwargs": {
+        "column": "TrainingTimesLastYear",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "28d37a2b-43c1-49bd-bb45-7caa9a553e0d",
+      "kwargs": {
+        "column": "WorkLifeBalance"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f74c82e3-d598-49ef-aa27-6a1683b3845a",
+      "kwargs": {
+        "column": "WorkLifeBalance",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "9151dcec-41a3-4a95-8af7-43057c24182f",
+      "kwargs": {
+        "column": "YearsAtCompany"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3067f951-743d-4ad4-b5a8-9b9d11a74048",
+      "kwargs": {
+        "column": "YearsAtCompany",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "cf986486-cd79-47be-9108-3990036c4493",
+      "kwargs": {
+        "column": "YearsInCurrentRole"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f8ffb744-f16e-4bb0-9172-1d85e5625809",
+      "kwargs": {
+        "column": "YearsInCurrentRole",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "ae4aa566-f4b7-47d8-a432-26909a460562",
+      "kwargs": {
+        "column": "YearsSinceLastPromotion"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e0238ba1-c5d4-4402-b309-5a0e0b69016d",
+      "kwargs": {
+        "column": "YearsSinceLastPromotion",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "67ec981c-ceff-4a0e-abaf-5c614cf18e0c",
+      "kwargs": {
+        "column": "YearsWithCurrManager"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fa4a97f3-1e77-474f-b764-604c8a5e45ca",
+      "kwargs": {
+        "column": "YearsWithCurrManager",
+        "type_list": [
+          "int64",
+          "int32",
+          "float64",
+          "float32",
+          "Int64",
+          "Float64"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "66c90bcc-01ff-4849-9253-740f9c2bbd5e",
+      "kwargs": {
+        "column": "BusinessTravel"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "92a54ba8-3d9b-443e-9679-cfbc1ebbbbc6",
+      "kwargs": {
+        "column": "BusinessTravel",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "07b0447e-1451-4d11-840b-ce4a5b3da335",
+      "kwargs": {
+        "column": "Department"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8869cbd3-2b99-45c8-abaf-b5fef382599a",
+      "kwargs": {
+        "column": "Department",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "9d9c120a-bc2b-4ed1-b5e3-22e79211034e",
+      "kwargs": {
+        "column": "EducationField"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e65ef00e-172e-4029-b27e-0c17610a4a83",
+      "kwargs": {
+        "column": "EducationField",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "730ac9cd-d9d6-4ed6-bf2f-15e5b01e9b50",
+      "kwargs": {
+        "column": "Gender"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "5887a5f8-8376-4f2d-96f1-3ca05a310efa",
+      "kwargs": {
+        "column": "Gender",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "c081444e-51e8-4b44-bb6e-232fecd7a28c",
+      "kwargs": {
+        "column": "JobRole"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "94342c84-421d-4fa5-a0e0-313b43d145bb",
+      "kwargs": {
+        "column": "JobRole",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "58e36ab0-4ab4-4f8d-bae7-2bbbddfa7568",
+      "kwargs": {
+        "column": "MaritalStatus"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "746fe226-5b29-4aad-8417-314c0969b357",
+      "kwargs": {
+        "column": "MaritalStatus",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "d2332247-e52f-4e35-a479-c1222c8975b5",
+      "kwargs": {
+        "column": "OverTime"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "5560f921-a743-4717-8aa4-d5fea48ff0e1",
+      "kwargs": {
+        "column": "OverTime",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "a476ebda-b469-417b-9b73-7217bc89fe8d",
+      "kwargs": {
+        "column": "Attrition"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "75133c9d-305e-4d91-b00e-a5de17331bd0",
+      "kwargs": {
+        "column": "Attrition",
+        "type_list": [
+          "object",
+          "str",
+          "string",
+          "category"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "5cb695a0-0315-4166-a5a1-11d8d5dc2415",
+      "kwargs": {
+        "column": "Age",
+        "max_value": 102.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "c5a9931d-e5da-490a-8548-8f7d69c20ebc",
+      "kwargs": {
+        "column": "DailyRate",
+        "max_value": 2895.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d17acfd0-1391-498d-9a97-d8f8019bace7",
+      "kwargs": {
+        "column": "DistanceFromHome",
+        "max_value": 57.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "ab8079f9-d8ba-4b67-a772-317bacc5871e",
+      "kwargs": {
+        "column": "Education",
+        "max_value": 9.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "e722c9b3-5a65-41a5-bd89-ebffd10b90ee",
+      "kwargs": {
+        "column": "EnvironmentSatisfaction",
+        "max_value": 7.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "990fcf1b-53fc-4573-a537-4f8e4ce6affa",
+      "kwargs": {
+        "column": "HourlyRate",
+        "max_value": 170.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "dc04cc45-ea75-4708-b242-36aaea2de023",
+      "kwargs": {
+        "column": "JobInvolvement",
+        "max_value": 7.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "11e8efc8-b151-4248-8628-55dd79c64f72",
+      "kwargs": {
+        "column": "JobLevel",
+        "max_value": 9.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "f4d5f732-a07f-4a55-9222-bca232fdd443",
+      "kwargs": {
+        "column": "JobSatisfaction",
+        "max_value": 7.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "a4d7aead-51f2-41df-9134-be00207f0ebb",
+      "kwargs": {
+        "column": "MonthlyIncome",
+        "max_value": 38937.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "26b909c1-67ed-4e22-898a-8cb1a62af420",
+      "kwargs": {
+        "column": "MonthlyRate",
+        "max_value": 51904.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "a54120f1-d19d-45e9-8232-81e26b0af965",
+      "kwargs": {
+        "column": "NumCompaniesWorked",
+        "max_value": 18.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "97662665-4ca1-4678-b3a8-fb393137dd57",
+      "kwargs": {
+        "column": "PercentSalaryHike",
+        "max_value": 39.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "1810ea5c-133b-4fed-9c56-ceaf5762b2d2",
+      "kwargs": {
+        "column": "PerformanceRating",
+        "max_value": 5.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "632949b1-e245-4bf6-a48d-af58b6c34ed9",
+      "kwargs": {
+        "column": "RelationshipSatisfaction",
+        "max_value": 7.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "faefc291-4992-4b6f-8178-a942f3d2075d",
+      "kwargs": {
+        "column": "StockOptionLevel",
+        "max_value": 6.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "8a7241e0-d946-485e-b397-1b25f1c73889",
+      "kwargs": {
+        "column": "TotalWorkingYears",
+        "max_value": 80.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "b7ccf055-a97c-4704-af9d-1007f561beb7",
+      "kwargs": {
+        "column": "TrainingTimesLastYear",
+        "max_value": 12.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "4234d98a-4c4f-4a7d-b0ec-a9c9ef5bd434",
+      "kwargs": {
+        "column": "WorkLifeBalance",
+        "max_value": 7.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "06a64f79-7b34-4783-b254-cf7ca78746e5",
+      "kwargs": {
+        "column": "YearsAtCompany",
+        "max_value": 74.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "34667ca4-4048-4f03-a77c-c2c965459499",
+      "kwargs": {
+        "column": "YearsInCurrentRole",
+        "max_value": 34.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "b266d96e-0dc6-4421-93cd-3838e4a4fb9d",
+      "kwargs": {
+        "column": "YearsSinceLastPromotion",
+        "max_value": 30.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "dc06aa75-411b-4e46-9839-2a446afbe92d",
+      "kwargs": {
+        "column": "YearsWithCurrManager",
+        "max_value": 34.0,
+        "min_value": 0.0,
+        "mostly": 0.99
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "593c778c-01a1-49e5-8181-d8fa09f4dfec",
+      "kwargs": {
+        "column": "BusinessTravel",
+        "mostly": 0.99,
+        "value_set": [
+          "Non-Travel",
+          "Travel_Frequently",
+          "Travel_Rarely"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "9a7af92d-33b2-4f7a-bf09-50adf2961a92",
+      "kwargs": {
+        "column": "Department",
+        "mostly": 0.99,
+        "value_set": [
+          "Human Resources",
+          "Research & Development",
+          "Sales"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "5cd12f30-373b-4456-bc23-14a3275840db",
+      "kwargs": {
+        "column": "EducationField",
+        "mostly": 0.99,
+        "value_set": [
+          "Human Resources",
+          "Life Sciences",
+          "Marketing",
+          "Medical",
+          "Other",
+          "Technical Degree"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "38afb5c2-e2c7-48df-810d-0ece379ba6fd",
+      "kwargs": {
+        "column": "Gender",
+        "mostly": 0.99,
+        "value_set": [
+          "Female",
+          "Male"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "79d70ece-20fa-4848-9c4a-0f345b56c140",
+      "kwargs": {
+        "column": "JobRole",
+        "mostly": 0.99,
+        "value_set": [
+          "Healthcare Representative",
+          "Human Resources",
+          "Laboratory Technician",
+          "Manager",
+          "Manufacturing Director",
+          "Research Director",
+          "Research Scientist",
+          "Sales Executive",
+          "Sales Representative"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "8e4c8e61-2b3a-43a0-a367-35bcd7506c4e",
+      "kwargs": {
+        "column": "MaritalStatus",
+        "mostly": 0.99,
+        "value_set": [
+          "Divorced",
+          "Married",
+          "Single"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "ca58e3e8-c6b3-473f-8347-05d7ff5d4676",
+      "kwargs": {
+        "column": "OverTime",
+        "mostly": 0.99,
+        "value_set": [
+          "No",
+          "Yes"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "41bfbf31-4ecb-4f2c-98be-4397e58cf470",
+      "kwargs": {
+        "column": "Attrition",
+        "value_set": [
+          "No",
+          "Yes"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "Au moins 8% de \u00ab Yes \u00bb",
+      "id": "d2a526cc-9d4e-4b2c-924e-48ce5fbeafb6",
+      "kwargs": {
+        "column": "Attrition",
+        "mostly": 0.081,
+        "value_set": [
+          "Yes"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "Au plus 32% de \u00ab Yes \u00bb",
+      "id": "bd171f71-831c-48f5-b19d-c7544e4c7ea2",
+      "kwargs": {
+        "column": "Attrition",
+        "mostly": 0.677,
+        "value_set": [
+          "No"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "354131c6-8ca3-47fd-a63c-8a790c13919a",
+  "meta": {
+    "great_expectations_version": "1.23.2"
+  },
+  "name": "scoring_contract",
+  "notes": null
+}
