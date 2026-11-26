@@ -1,0 +1,23 @@
+# Attentes comportementales du modèle, PROPRES AU DATASET (IBM HR), lues par
+# tests/test_model_behavior.py.
+
+# Invariance : changer cet attribut ne devrait pas changer la décision.
+invariance:
+  - column: HourlyRate  # taux horaire : aucun effet métier attendu sur le départ
+    max_flip_rate: 0.05
+
+# Directionnels : multiplier la variable par `factor` ne doit pas déplacer le
+# risque d'attrition dans le mauvais sens.
+directional:
+  - column: DistanceFromHome  # un trajet plus long ne réduit pas le risque de départ
+    factor: 1.5
+    expect: increase
+  - column: MonthlyIncome  # un salaire plus élevé n'augmente pas le risque de départ
+    factor: 1.5
+    expect: decrease
+tolerance: 0.05
+max_violation_rate: 0.05
+
+# Sous-groupes sensibles de dataset.yaml : chaque groupe d'au moins
+# `min_group_size` employés doit atteindre promotion_threshold.
+min_group_size: 30
