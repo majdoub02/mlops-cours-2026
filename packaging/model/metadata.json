@@ -1,0 +1,50 @@
+{
+  "dataset": "ibm-hr-attrition",
+  "model_name": "scoring-model",
+  "model_alias": "champion",
+  "model_version": "8",
+  "run_id": "d4ae34d21cda407f899a01ae18cd9825",
+  "target": "Attrition",
+  "positive_class": "Yes",
+  "threshold": 0.8384,
+  "threshold_source": "param decision_threshold du run",
+  "features": {
+    "numeric": [
+      "Age",
+      "DailyRate",
+      "DistanceFromHome",
+      "Education",
+      "EnvironmentSatisfaction",
+      "HourlyRate",
+      "JobInvolvement",
+      "JobLevel",
+      "JobSatisfaction",
+      "MonthlyIncome",
+      "MonthlyRate",
+      "NumCompaniesWorked",
+      "PercentSalaryHike",
+      "PerformanceRating",
+      "RelationshipSatisfaction",
+      "StockOptionLevel",
+      "TotalWorkingYears",
+      "TrainingTimesLastYear",
+      "WorkLifeBalance",
+      "YearsAtCompany",
+      "YearsInCurrentRole",
+      "YearsSinceLastPromotion",
+      "YearsWithCurrManager"
+    ],
+    "categorical": [
+      "BusinessTravel",
+      "Department",
+      "EducationField",
+      "Gender",
+      "JobRole",
+      "MaritalStatus",
+      "OverTime"
+    ]
+  },
+  "onnx_opset": 17,
+  "onnx_sha256": "1bcd4b0a5547a2d9f2803babea57b23f123051c263e6138d669168d1d3c35be9",
+  "exported_at": "2026-11-29T11:57:13+00:00"
+}
