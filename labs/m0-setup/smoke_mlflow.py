@@ -1,6 +1,7 @@
 """Smoke test MLflow : logge un run (paramètre, métriques, artefact) sur le serveur."""
 
 import os
+
 import mlflow
 
 # Serveur MLflow du cluster, exposé sur le poste par make pf.
