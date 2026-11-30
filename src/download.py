@@ -24,9 +24,7 @@ EXPECTED_MD5 = "f82da769b584928fe24e9f7885ad09d5"
 
 def main() -> None:
     cfg = load_config()
-    id_col = yaml.safe_load(Path("params.yaml").read_text(encoding="utf-8"))["prepare"][
-        "id_column"
-    ]
+    id_col = yaml.safe_load(Path("params.yaml").read_text(encoding="utf-8"))["prepare"]["id_column"]
 
     with urllib.request.urlopen(SOURCE_URL, timeout=60) as response:
         data = response.read()
