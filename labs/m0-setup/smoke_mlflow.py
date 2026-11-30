@@ -1,12 +1,11 @@
 """Smoke test MLflow : logge un run (paramètre, métriques, artefact) sur le serveur."""
 
 import os
+
 import mlflow
 
 # Serveur MLflow du cluster, exposé sur le poste par make pf.
-mlflow.set_tracking_uri(
-    os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
-)
+mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000"))
 mlflow.set_experiment("smoke-test")
 
 with mlflow.start_run(run_name="hello-mlops") as run:
