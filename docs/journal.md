@@ -42,3 +42,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** export ONNX du champion v8 (parité sklearn/ONNX : écart max 1,22e-07, 100 % de décisions identiques) ; API FastAPI au schéma généré depuis `dataset.yaml` ; image multi-stage non-root de 426 372 456 octets, poussée en `localhost:5001/scoring-api:1.0.0` ; benchmark (sklearn P50 4,570 ms, ONNX 0,079 ms) ; BentoML, Trivy, ModelScan ; `make check-m4` 16/16.
 - **Bloqué / appris :** l'export MLflow se bloquait, car les URLs présignées pointent vers `s3.storage`, injoignable depuis WSL ; contourné avec `MLFLOW_ENABLE_*_MULTIPART_DOWNLOAD=false`. La première image optimisée pesait 535 Mo (seuil 500) ; ramenée à 426 Mo en supprimant tests, `__pycache__` et `.pyi` dans le builder. Erreur « getting credentials » de Docker contournée avec `DOCKER_CONFIG` temporaire.
 - **Prochaine étape :** fusionner la PR du Lab 4, puis Lab 5 (serving) ; vérifier l'état du Lab 3.
+
+## S5 — 2026-11-30 — Lab 5 : serving KServe
+
+- **Pilote / copilote :** Iheb / Roua
+- **Fait :** KServe, Knative et Kourier installés ; InferenceService `scoring-model` (image Lab 4) ; autoscaling KPA (rps, cible 200, 0 à 5 pods) ; image 2.0.0 avec `/version` ; canary 90/10 (173/27 sur 200 requêtes) puis promotion ; Locust 100/500/1000 utilisateurs.
+- **Bloqué / appris :** `Connection refused` au premier appel : démarrage à froid après scale-to-zero. Runs Locust faussés par KFP relancé en cours de test, puis refaits avec KFP en pause et `--processes 4`. metrics-server absent du cluster pendant les runs.
+- **Prochaine étape :** fusionner la PR, puis Lab 6 (CI/CD).
