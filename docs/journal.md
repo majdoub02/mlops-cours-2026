@@ -49,3 +49,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** KServe, Knative et Kourier installés ; InferenceService `scoring-model` (image Lab 4) ; autoscaling KPA (rps, cible 200, 0 à 5 pods) ; image 2.0.0 avec `/version` ; canary 90/10 (173/27 sur 200 requêtes) puis promotion ; Locust 100/500/1000 utilisateurs.
 - **Bloqué / appris :** `Connection refused` au premier appel : démarrage à froid après scale-to-zero. Runs Locust faussés par KFP relancé en cours de test, puis refaits avec KFP en pause et `--processes 4`. metrics-server absent du cluster pendant les runs.
 - **Prochaine étape :** fusionner la PR, puis Lab 6 (CI/CD).
+
+## S6 — 2026-12-01 — Lab 6 : CI/CD/CT
+
+- **Pilote / copilote :** Iheb / Roua
+- **Fait :** CI GitHub Actions (tests, image, GHCR, tag de staging) ; Argo CD (staging et prod, selfHeal vérifié) ; webhook CT, `ct-pipeline` et gate de promotion ; cycle complet dérive → v10 → staging → canary 10 % → 100 % (image 2.1.3) ; `make check-m6` 16/17 (1 SKIP, `gh` absent) avant le rapport.
+- **Bloqué / appris :** dépôt et package GHCR à rendre publics ; jeton `CT_WEBHOOK_TOKEN` absent de `.env` ; lot ×2 refusé par la gate de données ; port-forwards et webhook coupés par les redémarrages de WSL.
+- **Prochaine étape :** fusionner la PR du rapport, puis Lab 7 (monitoring).
