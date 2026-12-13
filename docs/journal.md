@@ -56,3 +56,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** CI GitHub Actions (tests, image, GHCR, tag de staging) ; Argo CD (staging et prod, selfHeal vérifié) ; webhook CT, `ct-pipeline` et gate de promotion ; cycle complet dérive → v10 → staging → canary 10 % → 100 % (image 2.1.3) ; `make check-m6` 16/17 (1 SKIP, `gh` absent) avant le rapport.
 - **Bloqué / appris :** dépôt et package GHCR à rendre publics ; jeton `CT_WEBHOOK_TOKEN` absent de `.env` ; lot ×2 refusé par la gate de données ; port-forwards et webhook coupés par les redémarrages de WSL.
 - **Prochaine étape :** fusionner la PR du rapport, puis Lab 7 (monitoring).
+
+## S7 — 2026-12-13 — Lab 7 : monitoring et observabilité
+
+- **Pilote / copilote :** Iheb / Roua
+- **Fait :** API instrumentée (Prometheus, journal JSON, PR #10) ; kube-prometheus-stack, Pushgateway, Loki, Alloy ; PodMonitor, 6 alertes, AlertmanagerConfig, dashboard `scoring-overview` ; CronJob Evidently (PSI) ; démo drift (Age PSI 6,03 et MonthlyIncome PSI 2,37, alerte firing, retour à 0/30 après trafic normal) ; canary défectueux 2.0.0 : ROLLBACK, retour à 2.1.5 (révision 00008).
+- **Bloqué / appris :** pip en ResolutionImpossible pour l'image de drift, réglé par `constraints.txt` ; cluster saturé (workers NotReady), WSL passé à 9 Go ; Grafana OOMKilled, limite portée à 1 Gi ; job de drift lancé trop tôt ou après la fenêtre Loki de 60 min : il faut du trafic récent ; erreurs de notification Alertmanager vers webhook.site (réponse tardive). Étape 9.4 (webhook CT) non exécutée, faute de ressources.
+- **Prochaine étape :** fusionner la PR, puis `make check-m7` ; ensuite Lab 8 (gouvernance et équité).

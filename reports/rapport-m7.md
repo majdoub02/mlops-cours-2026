@@ -119,3 +119,8 @@ image instrumentée.
 4. **Labels réels retardés** : le départ d'un employé n'est connu que des mois plus tard ; collecter ces labels pour suivre la performance réelle (average_precision) et pas seulement le drift.
 5. **Journaux** : stockage persistant pour Loki (le stockage éphémère perd les journaux au redémarrage) et fenêtre de lecture du job alignée sur la rétention.
 6. **Alerting réel** : un vrai webhook Slack stocké dans un secret géré (Sealed Secrets), et une limite mémoire de Grafana fixée dans les values Helm (1 Gi) au lieu d'un patch manuel.
+
+Notes de lecture des captures : l'axe de la capture Prometheus est en UTC (13:46 et 13:51 en heure locale
+correspondent à 12:46 et 12:51). Pendant le drift, le panneau par groupe sensible montre un taux positif de
+14,6 % pour les moins de 30 ans contre 5,5 % pour les 30 ans et plus (28,4 % pour les célibataires) : le
+décalage de population se retrouve dans les décisions et motive un suivi du drift par groupe (section 6).
