@@ -124,3 +124,9 @@ Notes de lecture des captures : l'axe de la capture Prometheus est en UTC (13:46
 correspondent à 12:46 et 12:51). Pendant le drift, le panneau par groupe sensible montre un taux positif de
 14,6 % pour les moins de 30 ans contre 5,5 % pour les 30 ans et plus (28,4 % pour les célibataires) : le
 décalage de population se retrouve dans les décisions et motive un suivi du drift par groupe (section 6).
+
+Écart connu de `make check-m7` : le contrôle « Dashboard scoring-overview chargé par Grafana » exécute
+`test -f` dans le conteneur `grafana`, dont l'image (chart kube-prometheus-stack 91.9.0) ne contient plus
+de shell ni de binaire `test`. Le fichier `/tmp/dashboards/scoring-overview.json` est bien présent (vérifié
+par `exec -c grafana-sc-dashboard -- ls`, code 0), le ConfigMap `scoring-dashboards` est étiqueté
+`grafana_dashboard=1` et le dashboard s'affiche dans Grafana (captures de la section 2).
