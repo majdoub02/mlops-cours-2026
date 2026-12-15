@@ -1,0 +1,116 @@
+{
+  "model_name": "scoring-model",
+  "model_version": "10",
+  "decision_threshold": 0.8384,
+  "n_test": 294,
+  "business_cost": 38.0,
+  "refusal_rate": 0.09863945578231292,
+  "attributes": {
+    "Age": {
+      "groups_column": "Age_group",
+      "groups": {
+        "<30": {
+          "n": 68.0,
+          "taux_defaut": 0.25,
+          "taux_refus": 0.19117647058823528,
+          "TPR": 0.47058823529411764,
+          "FPR": 0.09803921568627451,
+          "cout_moyen": 0.20588235294117646,
+          "refus_ic95_bas": 0.09722222222222222,
+          "refus_ic95_haut": 0.28798951048951055
+        },
+        ">=30": {
+          "n": 226.0,
+          "taux_defaut": 0.13274336283185842,
+          "taux_refus": 0.07079646017699115,
+          "TPR": 0.36666666666666664,
+          "FPR": 0.025510204081632654,
+          "cout_moyen": 0.10619469026548672,
+          "refus_ic95_bas": 0.036684793889327084,
+          "refus_ic95_haut": 0.10577428340016991
+        }
+      },
+      "demographic_parity_difference": 0.12038001041124413,
+      "demographic_parity_ratio": 0.3703199455411845,
+      "acceptance_rate_ratio": 0.8704481792717087,
+      "equalized_odds_difference": 0.103921568627451,
+      "false_positive_rate_difference": 0.07252901160464185,
+      "most_refused_group": "<30",
+      "small_groups": []
+    },
+    "Gender": {
+      "groups_column": "Gender",
+      "groups": {
+        "Female": {
+          "n": 116.0,
+          "taux_defaut": 0.13793103448275862,
+          "taux_refus": 0.08620689655172414,
+          "TPR": 0.4375,
+          "FPR": 0.03,
+          "cout_moyen": 0.10344827586206896,
+          "refus_ic95_bas": 0.03765452179570592,
+          "refus_ic95_haut": 0.1386207370737074
+        },
+        "Male": {
+          "n": 178.0,
+          "taux_defaut": 0.17415730337078653,
+          "taux_refus": 0.10674157303370786,
+          "TPR": 0.3870967741935484,
+          "FPR": 0.047619047619047616,
+          "cout_moyen": 0.14606741573033707,
+          "refus_ic95_bas": 0.05878151260504202,
+          "refus_ic95_haut": 0.15256479239530088
+        }
+      },
+      "demographic_parity_difference": 0.02053467648198372,
+      "demographic_parity_ratio": 0.8076225045372052,
+      "acceptance_rate_ratio": 0.9775280898876404,
+      "equalized_odds_difference": 0.050403225806451624,
+      "false_positive_rate_difference": 0.017619047619047618,
+      "most_refused_group": "Male",
+      "small_groups": []
+    },
+    "MaritalStatus": {
+      "groups_column": "MaritalStatus",
+      "groups": {
+        "Divorced": {
+          "n": 64.0,
+          "taux_defaut": 0.0625,
+          "taux_refus": 0.015625,
+          "TPR": 0.25,
+          "FPR": 0.0,
+          "cout_moyen": 0.046875,
+          "refus_ic95_bas": 0.0,
+          "refus_ic95_haut": 0.06349206349206349
+        },
+        "Married": {
+          "n": 133.0,
+          "taux_defaut": 0.13533834586466165,
+          "taux_refus": 0.05263157894736842,
+          "TPR": 0.2777777777777778,
+          "FPR": 0.017391304347826087,
+          "cout_moyen": 0.11278195488721804,
+          "refus_ic95_bas": 0.02254395179124281,
+          "refus_ic95_haut": 0.09529616724738676
+        },
+        "Single": {
+          "n": 97.0,
+          "taux_defaut": 0.25773195876288657,
+          "taux_refus": 0.21649484536082475,
+          "TPR": 0.52,
+          "FPR": 0.1111111111111111,
+          "cout_moyen": 0.20618556701030927,
+          "refus_ic95_bas": 0.12631323454266735,
+          "refus_ic95_haut": 0.28711917562724015
+        }
+      },
+      "demographic_parity_difference": 0.20086984536082475,
+      "demographic_parity_ratio": 0.07217261904761904,
+      "acceptance_rate_ratio": 0.7959417443953526,
+      "equalized_odds_difference": 0.27,
+      "false_positive_rate_difference": 0.1111111111111111,
+      "most_refused_group": "Single",
+      "small_groups": []
+    }
+  }
+}
