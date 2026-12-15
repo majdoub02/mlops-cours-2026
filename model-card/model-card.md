@@ -135,7 +135,7 @@ Les données sont synthétiques : les corrélations entre statut marital, âge e
   `scoring-api:1.0.0` (Debian 13.8) : 56 HIGH et 0 CRITICAL (`reports/trivy_critical.txt`), dont
   9 avec un correctif disponible. Image durcie `scoring-api:distroless` (base
   `dhi.io/python:3.12-debian13`, utilisateur 65532, sans shell) : 17 HIGH et 0 CRITICAL, dont 16
-  dans le système d'exploitation et 1 dans un paquet Python (`reports/trivy_distroless.txt`),
+  dans le système d'exploitation et 1 dans `setuptools` 70.3.0 (CVE-2025-47273, corrigée en 78.1.1 : mise à jour possible dans le stage de build) (`reports/trivy_distroless.txt`),
   soit une réduction d'environ 70 %. Il reste des vulnérabilités HIGH : l'image est moins
   exposée, pas exempte de risque.
 - **Format du modèle (ModelScan 0.8.8).** Un pickle piégé est détecté (1 CRITICAL, opérateur
