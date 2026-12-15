@@ -1,0 +1,22 @@
+{
+  "model_version": "10",
+  "decision_threshold": 0.8384,
+  "n_test": 294,
+  "positive_rate": 0.1598639455782313,
+  "roc_auc": 0.8201395469032647,
+  "average_precision": 0.5945580294561997,
+  "precision": 0.6551724137931034,
+  "recall": 0.40425531914893614,
+  "f1": 0.5,
+  "accuracy": 0.8707482993197279,
+  "refusal_rate": 0.09863945578231292,
+  "business_cost": 38.0,
+  "cost_flag_everyone": 247.0,
+  "cost_flag_nobody": 47.0,
+  "confusion": {
+    "tn": 237,
+    "fp": 10,
+    "fn": 28,
+    "tp": 19
+  }
+}
