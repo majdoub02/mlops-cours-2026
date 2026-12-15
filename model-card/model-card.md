@@ -131,11 +131,13 @@ Les données sont synthétiques : les corrélations entre statut marital, âge e
 
 ## 10. Sécurité de la chaîne
 
-- **Vulnérabilités de l'image (Trivy 0.75.0, image du Lab 4 `scoring-api:1.0.0`).** Système
-  d'exploitation (Debian 13.8) : 250 vulnérabilités, dont 56 HIGH et 0 CRITICAL ; paquets Python :
-  6 vulnérabilités, aucune HIGH. Après filtrage `--ignore-unfixed`, il reste 9 HIGH/CRITICAL
-  (`reports/trivy_critical.txt`). Image durcie (`dhi.io/python:3.12-debian13`, utilisateur
-  65532, sans shell) : [à mesurer] HIGH/CRITICAL (`reports/trivy_distroless.txt`).
+- **Vulnérabilités de l'image (Trivy 0.75.0, `--severity HIGH,CRITICAL`).** Image du Lab 4
+  `scoring-api:1.0.0` (Debian 13.8) : 56 HIGH et 0 CRITICAL (`reports/trivy_critical.txt`), dont
+  9 avec un correctif disponible. Image durcie `scoring-api:distroless` (base
+  `dhi.io/python:3.12-debian13`, utilisateur 65532, sans shell) : 17 HIGH et 0 CRITICAL, dont 16
+  dans le système d'exploitation et 1 dans un paquet Python (`reports/trivy_distroless.txt`),
+  soit une réduction d'environ 70 %. Il reste des vulnérabilités HIGH : l'image est moins
+  exposée, pas exempte de risque.
 - **Format du modèle (ModelScan 0.8.8).** Un pickle piégé est détecté (1 CRITICAL, opérateur
   `system` du module `posix`, code retour 1) ; le modèle servi est un **ONNX** (graphe
   déclaratif sans code exécutable, ignoré par ModelScan : code retour 3). Le modèle du Registry,
