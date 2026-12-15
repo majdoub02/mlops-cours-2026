@@ -33,7 +33,7 @@ Statut : prototype pédagogique, jamais mis en production.
 - **Attributs sensibles** (section `sensitive` de `dataset.yaml`) : `Age` (tranches `<30` et `>=30`), `Gender`, `MaritalStatus`.
 - **Le modèle les utilise-t-il directement ?** Oui : les trois sont des variables d'entrée. Rang d'importance SHAP sur 30 variables : `MaritalStatus` 10e (0,236), `Age` 17e (0,150), `Gender` 20e (0,132).
 - **Proxies** (test de proxy, AUC pour deviner le groupe sans la colonne) : `Age` 0,86 (`TotalWorkingYears` 0,85, `MonthlyIncome` 0,76, `JobLevel` 0,74) ; `MaritalStatus` 0,79 (presque entièrement `StockOptionLevel`, 0,79 seule) ; `Gender` 0,51 (aucun proxy). Retirer la colonne ne suffit donc pas pour l'âge et le statut marital.
-- **Facteurs d'environnement** : les données proviennent d'une seule entreprise fictive. Le dérive simulée aux Labs 3 et 7 (main-d'œuvre plus jeune, moins payée) montre que la population peut se déplacer et déplace les taux par groupe.
+- **Facteurs d'environnement** : les données proviennent d'une seule entreprise fictive. La dérive simulée aux Labs 3 et 7 (main-d'œuvre plus jeune, moins payée) montre que la population peut se déplacer et déplace les taux par groupe.
 
 ## 4. Métriques
 
@@ -90,7 +90,7 @@ Un tableau par attribut sensible (généré depuis `reports/fairness_baseline.js
 
 ## 5. Données d'évaluation
 
-294 employés (jeu de test produit par l'étape `prepare`, graine 42), dont 47 départs (16 %). Effectifs par groupe : `Age` 68 (`<30`) et 226 (`>=30`) ; `Gender` 116 (Female) et 178 (Male) ; `MaritalStatus` 64 (Divorced), 133 (Married) et 97 (Single). Avec seulement 47 départs et des groupes de quelques dizaines de personnes, les intervalles de confiance sont larges (ex. 13 % à 29 % pour les célibataires) : les écarts sont indicatifs, pas des preuves.
+294 employés (jeu de test stratifié sur la cible, produit par l'étape `prepare`, graine 42), dont 47 départs (16 %). Effectifs par groupe : `Age` 68 (`<30`) et 226 (`>=30`) ; `Gender` 116 (Female) et 178 (Male) ; `MaritalStatus` 64 (Divorced), 133 (Married) et 97 (Single). Avec seulement 47 départs et des groupes de quelques dizaines de personnes, les intervalles de confiance sont larges (ex. 13 % à 29 % pour les célibataires) : les écarts sont indicatifs, pas des preuves.
 
 ## 6. Données d'entraînement
 
@@ -131,9 +131,34 @@ Les données sont synthétiques : les corrélations entre statut marital, âge e
 
 ## 10. Sécurité de la chaîne
 
-TODO : image durcie et rapports Trivy, ModelScan, RBAC, gestion des secrets.
+- **Vulnérabilités de l'image (Trivy 0.75.0, image du Lab 4 `scoring-api:1.0.0`).** Système
+  d'exploitation (Debian 13.8) : 250 vulnérabilités, dont 56 HIGH et 0 CRITICAL ; paquets Python :
+  6 vulnérabilités, aucune HIGH. Après filtrage `--ignore-unfixed`, il reste 9 HIGH/CRITICAL
+  (`reports/trivy_critical.txt`). Image durcie (`dhi.io/python:3.12-debian13`, utilisateur
+  65532, sans shell) : [à mesurer] HIGH/CRITICAL (`reports/trivy_distroless.txt`).
+- **Format du modèle (ModelScan 0.8.8).** Un pickle piégé est détecté (1 CRITICAL, opérateur
+  `system` du module `posix`, code retour 1) ; le modèle servi est un **ONNX** (graphe
+  déclaratif sans code exécutable, ignoré par ModelScan : code retour 3). Le modèle du Registry,
+  au format skops, ne demande que le type `numpy.dtype` hors liste de confiance.
+- **Droits Kubernetes (RBAC).** L'API tourne sous le ServiceAccount `scoring-sa`, sans jeton
+  d'API monté, avec un Role qui ne permet que de lire (`get`) le Secret `s3-credentials` : créer
+  des pods et lister les secrets sont refusés. Le changement passe par Git (Argo CD) et ne
+  s'applique qu'à la fusion de la PR du lab.
+- **Gestion des secrets.** Les identifiants S3 sont synchronisés par External Secrets Operator
+  (v2.11.0, SecretStore `course-secrets`, ExternalSecret `SecretSynced`, rafraîchissement 1 min)
+  depuis le namespace `storage`, qui joue le rôle du coffre. Aucune valeur secrète n'est dans Git,
+  et le Secret supprimé est recréé en moins de 10 secondes.
 
 ## 11. Cadre réglementaire
 
-TODO : classification AI Act (et échéance applicable), RGPD art. 22 ; renvoi vers
-`reports/compliance-ai-act.md`.
+- **AI Act (règlement (UE) 2024/1689).** Utilisé réellement pour décider de la situation
+  d'employés (promotion, conditions de travail, cessation, évaluation), ce système serait un
+  système **à haut risque** (annexe III, point 4 : emploi et gestion des travailleurs), même si
+  un humain valide la décision. Les obligations de l'annexe III s'appliquent à partir du
+  **2 décembre 2027** (règlement (UE) 2026/1744). Dans le cadre pédagogique actuel (données
+  fictives), aucune obligation ne s'applique.
+- **RGPD.** Une décision fondée exclusivement sur ce score et produisant un effet significatif
+  sur une personne serait soumise à l'article 22 (intervention humaine, droit de contester) ;
+  un déploiement réel exigerait une analyse d'impact (article 35). Les attributs `Age`,
+  `Gender` et `MaritalStatus` appellent une vigilance particulière contre les discriminations.
+- **Détail et écarts :** voir `reports/compliance-ai-act.md`.
