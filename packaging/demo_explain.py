@@ -24,29 +24,34 @@ def candidates(df: pd.DataFrame, numeric: list[str], categorical: list[str]) -> 
     return out
 
 
-def find_pair(explainer, df, numeric, categorical, threshold, positive_class, max_base=400):
+def find_pair(explainer, df, numeric, categorical, threshold, positive_class, k=5):
     """(ligne A, ligne B, variable, ancienne valeur, nouvelle valeur) : A sous le seuil,
-    B au-dessus, B = A avec une seule valeur changée ; l'écart de probabilité est minimal."""
+    B au-dessus, B = A avec UNE valeur changée. On préfère un changement visible dans
+    l'explication (variable parmi les k premières de B), puis le plus petit écart."""
     feats = numeric + categorical
     rows = json.loads(df[feats].to_json(orient="records"))
     probas = [r["probability"] for r in explainer.explain(rows, k=1, positive_class=positive_class)]
-    bases = sorted(
+    eligible = sorted(
         (i for i, p in enumerate(probas) if 0.5 * threshold <= p < threshold),
         key=lambda i: threshold - probas[i],
-    )[:max_base]
+    )
+    # les plus proches du seuil, puis un échantillon régulier du reste
+    bases = eligible[:150] + eligible[150 :: max(1, (len(eligible) - 150) // 250)][:250]
     pool = candidates(df, numeric, categorical)
-    best = None
+    best = None  # (non visible, écart, A, B, variable, ancienne, nouvelle)
     for i in bases:
         for feat in feats:
             variants = [{**rows[i], feat: v} for v in pool[feat] if v != rows[i][feat]]
             if not variants:
                 continue
-            res = explainer.explain(variants, k=1, positive_class=positive_class)
+            res = explainer.explain(variants, k=k, positive_class=positive_class)
             for variant, r in zip(variants, res, strict=True):
-                if r["probability"] >= threshold:
-                    gap = r["probability"] - probas[i]
-                    if best is None or gap < best[0]:
-                        best = (gap, rows[i], variant, feat, rows[i][feat], variant[feat])
+                if r["probability"] < threshold:
+                    continue
+                visible = feat in {c["feature"] for c in r["contributions"]}
+                key = (not visible, r["probability"] - probas[i])
+                if best is None or key < best[0]:
+                    best = (key, rows[i], variant, feat, rows[i][feat], variant[feat])
     return None if best is None else best[1:]
 
 

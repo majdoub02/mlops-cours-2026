@@ -11,7 +11,8 @@ import time
 
 import httpx
 
-body1 = json.load(open("/tmp/request.json"))
+with open("/tmp/request.json") as f:
+    body1 = json.load(f)
 bodies = {1: body1, 20: {"instances": body1["instances"][:1] * 20}}
 N = 300
 with httpx.Client(base_url="http://127.0.0.1:8000", timeout=30) as c:
