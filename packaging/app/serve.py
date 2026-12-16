@@ -22,7 +22,7 @@ from typing import Annotated, Any
 
 import numpy as np
 import onnxruntime as ort
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from prometheus_client import (
     CONTENT_TYPE_LATEST,
     GC_COLLECTOR,
@@ -41,6 +41,9 @@ ROOT = Path(__file__).resolve().parents[2]  # racine du repo (/app dans l'image)
 sys.path.append(str(ROOT))  # rend « src » importable quel que soit le lanceur
 from src.dataset_config import load_config  # noqa: E402
 
+sys.path.append(str(Path(__file__).resolve().parent))  # explain.py, à côté de ce fichier
+from explain import Explainer  # noqa: E402
+
 # Version de l'image : ENV APP_VERSION posée au build (Lab 5) ; 1.0.0 pour l'image du Lab 4
 API_VERSION = os.getenv("APP_VERSION", "1.0.0")
 MAX_BATCH = int(os.getenv("MAX_BATCH", "1000"))
@@ -55,6 +58,25 @@ THRESHOLD = float(os.getenv("DECISION_THRESHOLD", metadata.get("threshold", cfg.
 MODEL_VERSION = str(metadata.get("model_version", "unknown"))
 MODEL_NAME = str(metadata.get("model_name", "scoring-model"))
 MODEL_KEYS = ("model_name", "model_alias", "model_version", "run_id", "onnx_sha256", "exported_at")
+
+# --- Explications SHAP (extension explain-api) ------------------------------------------
+# explain.json est écrit à l'export du modèle (packaging/app/export_explain.py). Calcul en
+# numpy pur, explainer construit UNE fois ici ; moyennes de fond agrégées : aucune donnée
+# individuelle dans l'image.
+EXPLAIN_PATH = MODEL_PATH.with_name("explain.json")
+MAX_EXPLAIN = int(os.getenv("MAX_EXPLAIN_BATCH", "50"))
+EXPLAIN_TOLERANCE = 1e-4  # écart max entre la probabilité ONNX servie et celle de l'explainer
+explainer: Explainer | None = None
+if EXPLAIN_PATH.exists():
+    _candidate = Explainer.from_file(EXPLAIN_PATH)
+    if _candidate.model_version == MODEL_VERSION:
+        explainer = _candidate
+    else:
+        print(
+            f"explain.json (v{_candidate.model_version}) != modèle servi (v{MODEL_VERSION}) : "
+            "/explain désactivé",
+            file=sys.stderr,
+        )
 
 # --- Métriques Prometheus (Lab 7) ------------------------------------------------------
 # Règle d'or : des labels à valeurs PEU nombreuses et connues à l'avance. Jamais un
@@ -94,6 +116,18 @@ HTTP_REQUESTS = Counter(
     "http_requests_total",
     "Requêtes HTTP par route (modèle de chemin) et code de réponse",
     ["method", "handler", "code"],
+    registry=REGISTRY,
+)
+EXPLANATIONS = Counter(
+    "ml_explanations_total",
+    "Explications rendues par /explain (une par demande)",
+    ["model", "version"],
+    registry=REGISTRY,
+)
+EXPLAIN_LATENCY = Histogram(
+    "ml_explain_latency_seconds",
+    "Durée de traitement d'une requête /explain (validation exclue)",
+    buckets=[0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5],
     registry=REGISTRY,
 )
 MODEL_INFO = Info("ml_model", "Modèle servi par cette instance de l'API", registry=REGISTRY)
@@ -176,6 +210,33 @@ class PredictResponse(BaseModel):
     positive_class: str
     threshold: float
     predictions: list[Prediction]
+
+
+class ExplainRequest(BaseModel):
+    instances: list[Instance] = Field(..., min_length=1, max_length=MAX_EXPLAIN)
+
+
+class Contribution(BaseModel):
+    feature: str  # variable d'origine (pas une colonne one-hot)
+    value: float | str | None  # valeur reçue
+    contribution: float  # valeur SHAP, en log-odds
+    effect: str  # "increase" : pousse vers la classe positive ; "decrease" : l'en éloigne
+
+
+class Explanation(BaseModel):
+    probability: float
+    prediction: int
+    base_value: float  # log-odds moyens (point de départ)
+    logit: float  # base_value + somme des contributions
+    contributions: list[Contribution]  # les k plus influentes
+    text: str
+
+
+class ExplainResponse(BaseModel):
+    model_version: str
+    positive_class: str
+    threshold: float
+    explanations: list[Explanation]
 
 
 app = FastAPI(title=f"Scoring API — {cfg.name}", version=API_VERSION)
@@ -285,5 +346,41 @@ def predict(req: PredictRequest):
             predictions=[
                 Prediction(probability=float(p), prediction=d)
                 for p, d in zip(proba, decisions, strict=True)
+            ],
+        )
+
+
+@app.post("/explain", response_model=ExplainResponse)
+def explain(req: ExplainRequest, k: int = Query(5, ge=1, le=len(cfg.features))):
+    """Pourquoi cette décision ? Les k variables qui pèsent le plus, en log-odds (SHAP exact)."""
+    if explainer is None:
+        raise HTTPException(
+            503, "explication indisponible : explain.json absent ou d'une autre version du modèle"
+        )
+    with EXPLAIN_LATENCY.time():
+        rows = [i.model_dump() for i in req.instances]
+        try:
+            proba = score(rows)
+            results = explainer.explain(rows, k=k, positive_class=str(cfg.positive_class))
+        except Exception as e:
+            raise HTTPException(500, str(e)) from e
+        for p, r in zip(proba, results, strict=True):
+            if abs(float(p) - r["probability"]) > EXPLAIN_TOLERANCE:
+                raise HTTPException(500, "explication incohérente avec le modèle servi")
+        EXPLANATIONS.labels(MODEL_NAME, MODEL_VERSION).inc(len(rows))
+        return ExplainResponse(
+            model_version=MODEL_VERSION,
+            positive_class=str(cfg.positive_class),
+            threshold=THRESHOLD,
+            explanations=[
+                Explanation(
+                    probability=float(p),
+                    prediction=int(p >= THRESHOLD),
+                    base_value=r["base_value"],
+                    logit=r["logit"],
+                    contributions=r["contributions"],
+                    text=r["text"],
+                )
+                for p, r in zip(proba, results, strict=True)
             ],
         )

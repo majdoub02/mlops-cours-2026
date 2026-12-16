@@ -11,3 +11,5 @@
 !packaging/app/serve.py
 !packaging/model/model.onnx
 !packaging/model/metadata.json
+!packaging/app/explain.py
+!packaging/model/explain.json
