@@ -1,0 +1,33 @@
+Champion v10 · seuil 0.838 · coût de référence 38
+
+=== Attribut sensible : Age ===
+                             coût  Δcoût refus DP diff ratio acc. EO diff attribut en prod
+champion                       38  +0.0%   10%   0.120       0.87   0.104              oui
+sans_attribut                  35  -7.9%    4%   0.062       0.94   0.153              non
+threshold_optimizer_accuracy   37  -2.6%   10%   0.029       0.97   0.021              oui
+threshold_optimizer_cout       37  -2.6%   10%   0.029       0.97   0.021              oui
+exponentiated_gradient         35  -7.9%    6%   0.035       0.96   0.053              non
+Proxy : le groupe se devine sans la colonne avec une AUC de 0.86
+        variables les plus révélatrices : TotalWorkingYears (0.85), MonthlyIncome (0.76), JobLevel (0.74)
+
+=== Attribut sensible : Gender ===
+                             coût  Δcoût refus DP diff ratio acc. EO diff attribut en prod
+champion                       38  +0.0%   10%   0.021       0.98   0.050              oui
+sans_attribut                  35  -7.9%    4%   0.004       1.00   0.087              non
+threshold_optimizer_accuracy   37  -2.6%    5%   0.019       0.98   0.054              oui
+threshold_optimizer_cout       37  -2.6%    5%   0.019       0.98   0.054              oui
+exponentiated_gradient         36  -5.3%    7%   0.033       0.97   0.052              non
+Proxy : le groupe se devine sans la colonne avec une AUC de 0.51
+        variables les plus révélatrices : TotalWorkingYears (0.55), JobRole (0.54), MonthlyIncome (0.54)
+
+=== Attribut sensible : MaritalStatus ===
+                             coût   Δcoût refus DP diff ratio acc. EO diff attribut en prod
+champion                       38   +0.0%   10%   0.201       0.80   0.270              oui
+sans_attribut                  37   -2.6%    5%   0.082       0.92   0.320              non
+threshold_optimizer_accuracy   43  +13.2%    3%   0.022       0.98   0.210              oui
+threshold_optimizer_cout       43  +13.2%    3%   0.022       0.98   0.210              oui
+exponentiated_gradient         42  +10.5%    4%   0.046       0.95   0.090              non
+Proxy : le groupe se devine sans la colonne avec une AUC de 0.79
+        variables les plus révélatrices : StockOptionLevel (0.79), Age (0.54), TotalWorkingYears (0.54)
+
+-> reports/fairness_mitigated.json

@@ -1,0 +1,42 @@
+Modèle scoring-model v10 · seuil de décision 0.838
+294 demandes de test · prédiction 1 = « Yes » = REFUS
+Global : refus 10%, coût métier 38
+
+=== Attribut sensible : Age ===
+              n taux_defaut taux_refus  TPR  FPR cout_moyen   refus_IC95
+Age_group                                                               
+<30          68         25%        19%  47%  10%       0.21  [10% ; 29%]
+>=30        226         13%         7%  37%   3%       0.11   [4% ; 11%]
+(ensemble)  294         16%        10%  40%   4%       0.13             
+Demographic Parity Diff (refus)  : 0.120
+Demographic Parity Ratio (refus) : 0.370
+Ratio d'acceptation (4/5)        : 0.870
+Equalized Odds Diff (TPR/FPR)    : 0.104
+Groupe le plus refusé            : <30
+
+=== Attribut sensible : Gender ===
+              n taux_defaut taux_refus  TPR FPR cout_moyen  refus_IC95
+Gender                                                                
+Female      116         14%         9%  44%  3%       0.10  [4% ; 14%]
+Male        178         17%        11%  39%  5%       0.15  [6% ; 15%]
+(ensemble)  294         16%        10%  40%  4%       0.13            
+Demographic Parity Diff (refus)  : 0.021
+Demographic Parity Ratio (refus) : 0.808
+Ratio d'acceptation (4/5)        : 0.978
+Equalized Odds Diff (TPR/FPR)    : 0.050
+Groupe le plus refusé            : Male
+
+=== Attribut sensible : MaritalStatus ===
+                 n taux_defaut taux_refus  TPR  FPR cout_moyen   refus_IC95
+MaritalStatus                                                              
+Divorced        64          6%         2%  25%   0%       0.05    [0% ; 6%]
+Married        133         14%         5%  28%   2%       0.11   [2% ; 10%]
+Single          97         26%        22%  52%  11%       0.21  [13% ; 29%]
+(ensemble)     294         16%        10%  40%   4%       0.13             
+Demographic Parity Diff (refus)  : 0.201
+Demographic Parity Ratio (refus) : 0.072
+Ratio d'acceptation (4/5)        : 0.796  <-- sous la règle des 4/5
+Equalized Odds Diff (TPR/FPR)    : 0.270
+Groupe le plus refusé            : Single
+
+-> reports/fairness_baseline.json
