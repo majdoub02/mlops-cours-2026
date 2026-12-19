@@ -64,3 +64,8 @@ rag/docs/*.pdf
 # --- Cours : PDF générés (make pdf) ---
 dist/
 hello.txt
+
+# --- Extension ext/batch-scoring : gros fichiers du benchmark, non versionnés ---
+reports/batch/bench_*
+reports/batch/_s3_staging/
+reports/batch/replay/

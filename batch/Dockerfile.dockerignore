@@ -1,0 +1,4 @@
+# Contexte minimal de l'image scoring-batch (BuildKit lit <Dockerfile>.dockerignore)
+*
+!batch/__init__.py
+!batch/score_batch.py

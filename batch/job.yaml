@@ -1,0 +1,58 @@
+# Fichier : batch/job.yaml — Job Kubernetes de scoring batch (extension ext/batch-scoring)
+# Lit un CSV de salariés sur S3 (SeaweedFS), score avec models:/scoring-model@champion,
+# écrit predictions.csv, rejects.csv et summary.json sur S3, pousse ses métriques au
+# Pushgateway du Lab 7. Paramètres du run dans la ConfigMap scoring-batch-run :
+#   kubectl -n scoring-batch create configmap scoring-batch-run \
+#     --from-literal=INPUT_URI=s3://batch/input/salaries.csv \
+#     --from-literal=OUTPUT_URI=s3://batch/output/run-001 --from-literal=CHUNKSIZE=10000
+#   kubectl apply -f batch/job.yaml      (batch/e2e.sh fait tout cela)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scoring-batch
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scoring-batch
+  namespace: scoring-batch
+  labels: {app: scoring-batch}
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: scoring-batch}
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: score
+          image: localhost:5001/scoring-batch:1.0.0
+          imagePullPolicy: Always  # même tag reconstruit : relire le registry local
+          args: ["--input", "$(INPUT_URI)", "--output", "$(OUTPUT_URI)",
+                 "--chunksize", "$(CHUNKSIZE)"]
+          envFrom:
+            - configMapRef: {name: scoring-batch-run}
+          env:
+            - {name: MLFLOW_TRACKING_URI, value: "http://mlflow.mlflow:5000"}
+            - {name: MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD, value: "false"}
+            - {name: AWS_ENDPOINT_URL, value: "http://s3.storage:8333"}
+            - {name: AWS_DEFAULT_REGION, value: us-east-1}
+            - {name: AWS_REQUEST_CHECKSUM_CALCULATION, value: when_required}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom: {secretKeyRef: {name: s3-credentials, key: AWS_ACCESS_KEY_ID}}
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: s3-credentials, key: AWS_SECRET_ACCESS_KEY}}
+            - {name: PUSHGATEWAY_URL, value: "prometheus-pushgateway.monitoring:9091"}
+            - {name: HOME, value: /tmp}
+          workingDir: /tmp
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
