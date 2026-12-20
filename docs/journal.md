@@ -63,3 +63,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** API instrumentée (Prometheus, journal JSON, PR #10) ; kube-prometheus-stack, Pushgateway, Loki, Alloy ; PodMonitor, 6 alertes, AlertmanagerConfig, dashboard `scoring-overview` ; CronJob Evidently (PSI) ; démo drift (Age PSI 6,03 et MonthlyIncome PSI 2,37, alerte firing, retour à 0/30 après trafic normal) ; canary défectueux 2.0.0 : ROLLBACK, retour à 2.1.5 (révision 00008).
 - **Bloqué / appris :** pip en ResolutionImpossible pour l'image de drift, réglé par `constraints.txt` ; cluster saturé (workers NotReady), WSL passé à 9 Go ; Grafana OOMKilled, limite portée à 1 Gi ; job de drift lancé trop tôt ou après la fenêtre Loki de 60 min : il faut du trafic récent ; erreurs de notification Alertmanager vers webhook.site (réponse tardive). Étape 9.4 (webhook CT) non exécutée, faute de ressources.
 - **Prochaine étape :** fusionner la PR, puis `make check-m7` ; ensuite Lab 8 (gouvernance et équité).
+
+## S9 — 2026-12-17 — Extension ext/batch-scoring
+
+- **Pilote / copilote :** Roua / Iheb
+- **Fait :** Job Kubernetes de scoring batch (S3 par morceaux, règles GX ligne à ligne, modèle `@champion`, Pushgateway), 7 tests, ADR-0003, PR #14 relue par Iheb puis fusionnée. Démo sur le cluster : 297 lignes = 294 scorées + 3 rejetées, rejeu identique, 50/50 décisions identiques à KServe (écart max 5e-7). Réponses à la relecture (PR #15) : `predictions.csv` toujours écrit, fichier vide arrêté avec le code 2, mémoire de pointe mesurée (145 Mo à ×10 comme à ×100 avec des morceaux de 1 000 lignes, 494 Mo pour le fichier entier), bonne variable MLflow documentée.
+- **Bloqué / appris :** `MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false` est sans effet (valeur par défaut) ; c'est `MLFLOW_ENABLE_MULTIPART_DOWNLOAD=false` qui fait passer le téléchargement par le serveur depuis le poste. Une affirmation d'ADR doit être mesurée : le benchmark ne relevait que le débit.
+- **Prochaine étape :** fusion de la PR #15 après relecture ; page de l'extension dans `docs/rapport-technique.md`.
