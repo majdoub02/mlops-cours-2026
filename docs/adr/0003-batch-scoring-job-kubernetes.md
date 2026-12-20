@@ -31,12 +31,26 @@ visibles dans la stack du Lab 7.
 Nous utilisons **un Job Kubernetes** (option B). Il charge `models:/scoring-model@champion`
 et son seuil, lit le CSV sur S3 par morceaux, applique ligne par ligne les règles **lues**
 dans `gx/expectations/scoring_contract.json` (bornes, modalités connues, valeurs manquantes),
-puis écrit `predictions.csv`, `rejects.csv` et `summary.json` sur S3. Ses métriques (durée,
+puis écrit `predictions.csv`, `rejects.csv` et `summary.json` sur S3. Les trois fichiers
+sont toujours écrits : si aucune ligne n'est valide, `predictions.csv` ne contient que
+l'en-tête. Un fichier de 0 octet arrête le Job (code 2). Ses métriques (durée,
 lignes/s, taux de rejet) partent au Pushgateway du Lab 7.
 
 Raison principale : le batch ne doit pas consommer la capacité de l'API en ligne, qui sert
-aussi `/explain` (ADR-0002). La lecture par morceaux tient un fichier 100 fois plus gros sans
-changer la mémoire du pod.
+aussi `/explain` (ADR-0002). Avec la lecture par morceaux, la mémoire dépend de la taille du
+morceau, pas de celle du fichier. Mesure (`batch/benchmark.py`, un processus neuf par run,
+mémoire de pointe `ru_maxrss`, jeu IBM HR complet rééchantillonné, `reports/batch/benchmark.md`) :
+
+| Fichier | Morceau | Mémoire de pointe |
+|---|---|---|
+| 14 700 lignes (×10) | 1 000 | 145 Mo |
+| 147 000 lignes (×100) | 1 000 | 145 Mo |
+| 147 000 lignes (×100) | 10 000 | 191 Mo |
+| 147 000 lignes (×100) | tout le fichier | 494 Mo |
+
+Avec le morceau par défaut (10 000), le Job reste sous sa limite de 768 Mi. Ces chiffres
+viennent d'un poste Linux, pas du pod : dans le cluster, `kubectl top pod -n scoring-batch`
+pendant le run donne l'ordre de grandeur réel (l'image ajoute le runtime MLflow).
 
 ## Conséquences
 

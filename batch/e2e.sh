@@ -8,7 +8,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 step() { printf '\n=== %s ===\n' "$*"; }
 [ -f .env ] && { set -a; source .env; set +a; }
-export MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD=false
+# Téléchargement du modèle depuis le poste : passer par le serveur MLflow (voir batch/README.md)
+export MLFLOW_ENABLE_MULTIPART_DOWNLOAD=false
 
 REG=localhost:5001
 VERSION=1.0.0

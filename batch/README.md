@@ -9,9 +9,9 @@ modèle `scoring-model@champion`, le même seuil et le même contrat de données
 | `Dockerfile` | Image `scoring-batch` construite sur l'image du pipeline (mêmes versions que l'entraînement) |
 | `job.yaml` | Namespace `scoring-batch` + Job Kubernetes (paramètres dans la ConfigMap `scoring-batch-run`) |
 | `consistency.py` | Critère de réussite : batch == API KServe sur un échantillon |
-| `benchmark.py` | Débit sur un fichier 100 fois plus gros (rééchantillonné) |
+| `benchmark.py` | Débit et mémoire de pointe sur un fichier 100 fois plus gros (rééchantillonné), un processus par run |
 | `e2e.sh` | Démo complète et rejouable sur le cluster |
-| `../tests/test_batch_scoring.py` | Tests (CI) : lignes in = out, rejets isolés, colonne manquante, rejeu, cohérence avec l'API |
+| `../tests/test_batch_scoring.py` | Tests (CI) : lignes in = out, rejets isolés, lot entièrement rejeté, fichier vide, colonne manquante, rejeu, cohérence avec l'API |
 | `../docs/adr/0003-batch-scoring-job-kubernetes.md` | La décision : Job Kubernetes plutôt qu'API ligne à ligne ou KFP |
 
 ## Lancer
@@ -34,7 +34,31 @@ uv run python -m batch.score_batch --input data/processed/test.csv \
 `predictions.csv` : `row_id` (numéro de ligne du fichier d'entrée), `probability`,
 `prediction` (1 = classe positive de `dataset.yaml`), `decision`, `model_version`,
 `scored_at`, puis les colonnes d'origine. `rejects.csv` : `row_id`, `reject_reason` (règles
-violées), colonnes d'origine. `summary.json` : comptes, durée, lignes/s, taux de rejet.
+violées), colonnes d'origine. `summary.json` : comptes, durée, lignes/s, taux de rejet,
+mémoire de pointe (`peak_rss_mb`).
+
+Cas limites, à connaître côté consommateur :
+
+| Entrée | Sortie |
+|---|---|
+| Toutes les lignes invalides | `predictions.csv` avec l'en-tête seul, `rejects.csv` complet, `summary.json` |
+| Fichier réduit à l'en-tête | les trois fichiers, `predictions.csv` et `rejects.csv` avec l'en-tête seul |
+| Fichier de 0 octet | pas de sortie, code retour 2, log `batch_scoring_failed` |
+| Colonne attendue absente | le job échoue (`Colonnes absentes`) : le contrat n'est pas respecté |
+
+## MLflow : quelle variable pour télécharger le modèle ?
+
+Le serveur MLflow propose des téléchargements directs vers S3 avec l'adresse interne
+`http://s3.storage:8333`, joignable seulement depuis le cluster.
+
+- **Dans le pod** (`job.yaml`) : cette adresse est joignable, aucune variable n'est nécessaire.
+- **Sur le poste** (`e2e.sh`, `consistency.py`, `benchmark.py` avec `@champion`) : il faut
+  `MLFLOW_ENABLE_MULTIPART_DOWNLOAD=false` pour que le téléchargement passe par le serveur
+  MLflow. `MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD` vaut déjà `false` par défaut : la mettre
+  à `false` ne change rien.
+
+Si le téléchargement des artefacts échoue ailleurs, poser
+`MLFLOW_ENABLE_MULTIPART_DOWNLOAD=false` est la première chose à essayer.
 
 Métriques Prometheus (Pushgateway, job `scoring-batch`) : `batch_scoring_rows{status}`,
 `batch_scoring_duration_seconds`, `batch_scoring_rows_per_second`,

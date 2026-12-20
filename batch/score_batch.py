@@ -14,7 +14,11 @@ Sorties (dans le dossier --output, local ou S3) :
   predictions.csv  une ligne par salarié valide : row_id, probabilité, décision, modèle,
                    horodatage, puis les colonnes d'origine
   rejects.csv      une ligne par salarié invalide, avec la ou les règles violées
-  summary.json     comptes, durée, débit, version du modèle (journal du run)
+  summary.json     comptes, durée, débit, mémoire de pointe, version du modèle
+Les trois fichiers sont TOUJOURS écrits, même si aucune ligne n'est valide (lot entièrement
+rejeté, ou fichier réduit à l'en-tête) : predictions.csv ne contient alors que l'en-tête.
+Un fichier sans en-tête (0 octet) arrête le job avec le code 2 : pas de colonnes, pas de
+contrat vérifiable.
 Les métriques du job (durée, lignes/s, rejets) partent au Pushgateway si PUSHGATEWAY_URL
 est défini, et sont toujours écrites en JSON structuré sur la sortie standard.
 
@@ -28,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import resource
 import sys
 import time
 import urllib.request
@@ -176,7 +181,20 @@ def read_chunks(uri: str, chunksize: int) -> Iterator[pd.DataFrame]:
     else:
         source = uri
     # Tout en texte : la validation fait elle-même les conversions (et détecte les erreurs)
-    yield from pd.read_csv(source, chunksize=chunksize, dtype=str, keep_default_na=True)
+    try:
+        reader = pd.read_csv(source, chunksize=chunksize, dtype=str, keep_default_na=True)
+    except pd.errors.EmptyDataError as exc:
+        raise EmptyInputError(f"{uri} : fichier vide (pas même un en-tête)") from exc
+    yield from reader
+
+
+class EmptyInputError(ValueError):
+    """Fichier d'entrée de 0 octet : aucune colonne, donc aucun contrat à vérifier."""
+
+
+def peak_rss_mb() -> float:
+    """Mémoire résidente de pointe du processus (Linux : ru_maxrss est en Ko)."""
+    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
 
 
 class Sink:
@@ -267,6 +285,7 @@ def run(
         n_in += len(chunk)
         X, reasons = rules.check(chunk)
         ok = reasons == ""
+        out = pd.DataFrame(columns=OUTPUT_COLUMNS)
         if ok.any():
             p = np.asarray(proba_fn(X[ok]), dtype=float)
             out = pd.DataFrame(
@@ -280,7 +299,7 @@ def run(
             )
             out.insert(3, "decision", np.where(out["prediction"] == 1, positive, "other"))
             out = pd.concat([out.reset_index(drop=True), chunk[ok].reset_index(drop=True)], axis=1)
-            preds.write(out, OUTPUT_COLUMNS + list(chunk.columns))
+        preds.write(out, OUTPUT_COLUMNS + list(chunk.columns))  # en-tête même si tout est rejeté
         bad = chunk[~ok].copy()
         bad.insert(0, "reject_reason", reasons[~ok])
         bad.insert(0, "row_id", bad.index)
@@ -302,6 +321,7 @@ def run(
         "reject_ratio": round(n_ko / n_in, 6) if n_in else 0.0,
         "duration_seconds": round(duration, 3),
         "rows_per_second": round(n_in / duration, 1) if duration else 0.0,
+        "peak_rss_mb": peak_rss_mb(),
     }
     assert n_ok + n_ko == n_in, "chaque ligne d'entrée doit être scorée OU rejetée"
     (local / "summary.json").write_text(json.dumps(summary, indent=2))
@@ -326,7 +346,11 @@ def main(argv: list[str] | None = None) -> int:
         proba_fn, version, threshold = onnx_model(args.model_onnx)
     else:
         proba_fn, version, threshold = mlflow_champion(args.model_name, args.model_alias)
-    run(args.input, args.output, proba_fn, version, threshold, args.chunksize, args.scored_at)
+    try:
+        run(args.input, args.output, proba_fn, version, threshold, args.chunksize, args.scored_at)
+    except EmptyInputError as exc:
+        print(json.dumps({"event": "batch_scoring_failed", "error": str(exc)}))
+        return 2
     return 0
 
 

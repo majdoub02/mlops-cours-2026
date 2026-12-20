@@ -39,7 +39,6 @@ spec:
             - configMapRef: {name: scoring-batch-run}
           env:
             - {name: MLFLOW_TRACKING_URI, value: "http://mlflow.mlflow:5000"}
-            - {name: MLFLOW_ENABLE_PROXY_MULTIPART_DOWNLOAD, value: "false"}
             - {name: AWS_ENDPOINT_URL, value: "http://s3.storage:8333"}
             - {name: AWS_DEFAULT_REGION, value: us-east-1}
             - {name: AWS_REQUEST_CHECKSUM_CALCULATION, value: when_required}
